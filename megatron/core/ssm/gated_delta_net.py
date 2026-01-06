@@ -246,7 +246,8 @@ class GatedDeltaNet(MegatronModule):
                     dtype=self.config.params_dtype,
                     device=torch.cuda.current_device(),
                 ).uniform_(*self.A_init_range)
-                self.A_log.data.copy_(A)
+                A_log = torch.log(A)
+                self.A_log.data.copy_(A_log)
 
     def forward(
         self,
